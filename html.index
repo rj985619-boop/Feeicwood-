@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FericWood</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+    }header {
+  background: black;
+  padding: 15px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: gold;
+}
+
+.hero {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero h1 {
+  color: gold;
+}
+
+.btn {
+  padding: 12px 20px;
+  margin: 10px;
+  border: none;
+  background: gold;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.section {
+  padding: 20px;
+}
+
+.card {
+  background: #1a1a1a;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 15px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+  </style>
+</head>
+<body><header>FericWood</header><div class="hero">
+  <h1>Strong Iron, Elegant Design</h1>
+  <button class="btn" onclick="showSection('order')">Add New Order</button>
+  <button class="btn" onclick="showSection('view')">View Orders</button>
+</div><div id="order" class="section" style="display:none;">
+  <h2>Add New Order</h2>  <div class="card">
+    <label>Customer Name</label>
+    <input type="text" id="name"><label>Phone</label>
+<input type="text" id="phone">
+
+<label>Product</label>
+<select id="product">
+  <option>Door</option>
+  <option>Window</option>
+  <option>Gate</option>
+</select>
+
+<label>Size</label>
+<input type="text" id="size">
+
+<label>Design Number</label>
+<input type="text" id="design">
+
+<label>Quantity</label>
+<input type="number" id="qty">
+
+<button class="btn" onclick="saveOrder()">Save Order</button>
+
+  </div>
+</div><div id="view" class="section" style="display:none;">
+  <h2>Orders</h2>
+  <div id="ordersList"></div>
+</div><script>
+  function showSection(section) {
+    document.getElementById('order').style.display = 'none';
+    document.getElementById('view').style.display = 'none';
+    document.getElementById(section).style.display = 'block';
+    if(section === 'view') loadOrders();
+  }
+
+  function saveOrder() {
+    let order = {
+      name: document.getElementById('name').value,
+      phone: document.getElementById('phone').value,
+      product: document.getElementById('product').value,
+      size: document.getElementById('size').value,
+      design: document.getElementById('design').value,
+      qty: document.getElementById('qty').value
+    };
+
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    orders.push(order);
+    localStorage.setItem('orders', JSON.stringify(orders));
+
+    alert('Order Saved');
+  }
+
+  function loadOrders() {
+    let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    let html = '';
+
+    orders.forEach((o, index) => {
+      html += `<div class="card">
+        <b>${o.name}</b><br>
+        Phone: ${o.phone}<br>
+        Product: ${o.product}<br>
+        Size: ${o.size}<br>
+        Design: ${o.design}<br>
+        Qty: ${o.qty}
+      </div>`;
+    });
+
+    document.getElementById('ordersList').innerHTML = html;
+  }
+</script></body>
+</html>
